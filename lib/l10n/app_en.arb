@@ -316,6 +316,236 @@
       }
     }
   },
+  "statsRangeLabel": "Date range",
+  "statsRangeAllTime": "All time",
+  "statsRangeToday": "Today",
+  "statsRangeLast7Days": "7 days",
+  "statsRangeCustom": "Custom",
+  "statsRangeCustomValue": "{start} – {end}",
+  "@statsRangeCustomValue": {
+    "description": "The Custom range chip once a range is picked: its first and last day.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "statsRangeEmptyTitle": "No spending in this range",
+  "statsRangeEmptyBody": "Pick another date range to see its stats.",
+  "statsChangeUp": "+{percent}",
+  "@statsChangeUp": {
+    "description": "A rise on the previous period, as a percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsChangeDown": "−{percent}",
+  "@statsChangeDown": {
+    "description": "A fall on the previous period, as a percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsChangeNew": "New",
+  "@statsChangeNew": {
+    "description": "A category with no spending in the previous period."
+  },
+  "statsComparedYesterday": "{change} vs yesterday",
+  "@statsComparedYesterday": {
+    "description": "Under the group total for Today: statsChangeUp or statsChangeDown.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "statsComparedPrevious": "{count, plural, other{{change} vs the previous {count} days}}",
+  "@statsComparedPrevious": {
+    "description": "Under the group total for a range of several days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "statsPerActiveDay": "Per active day",
+  "@statsPerActiveDay": {
+    "description": "The average spending per day with at least one expense."
+  },
+  "statsPerPerson": "Per person",
+  "statsExpenseCount": "Expenses",
+  "@statsExpenseCount": {
+    "description": "How many expenses are in the range."
+  },
+  "statsDailyChartLabel": "Group spending per day",
+  "statsSectionHighlights": "Highlights",
+  "statsHighlightsFooter": "Tap one to see the expenses behind it.",
+  "statsHighlightOverShare": "{name} has paid {amount} more than their share",
+  "@statsHighlightOverShare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHighlightOverShareYou": "You've paid {amount} more than your share",
+  "@statsHighlightOverShareYou": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHighlightCategoryUp": "{category} is up {amount} ({percent}) on the previous period",
+  "@statsHighlightCategoryUp": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHighlightCategoryDown": "{category} is down {amount} ({percent}) on the previous period",
+  "@statsHighlightCategoryDown": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHighlightCategoryNew": "{category} is new this period: {amount}",
+  "@statsHighlightCategoryNew": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHighlightBigExpense": "“{title}” is {percent} of all spending",
+  "@statsHighlightBigExpense": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHighlightOutlier": "“{title}” ({amount}) is {times}× a typical {category} expense",
+  "@statsHighlightOutlier": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "times": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHighlightUncategorized": "{amount} ({percent}) has no specific category",
+  "@statsHighlightUncategorized": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsSectionYou": "You",
+  "statsYouPaid": "You paid",
+  "statsYouShare": "Your share",
+  "statsYouOfGroup": "{percent} of the group's spending",
+  "@statsYouOfGroup": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "statsYouOverShare": "Over your share",
+  "statsYouUnderShare": "Under your share",
+  "statsYouEven": "Even with your share",
+  "statsYouAverage": "The per-person average is {amount}.",
+  "@statsYouAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNetOver": "{amount} over their share",
+  "@statsNetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNetUnder": "{amount} under their share",
+  "@statsNetUnder": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNetEven": "Even with their share",
+  "statsTopCategory": "Top category: {category}",
+  "@statsTopCategory": {
+    "description": "Under a participant on Stats: the category most of their share went to.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "statsCategoryFooter": "Tap a category to see its expenses in this range.",
+  "statsPaidByTitle": "Paid by {name}",
+  "@statsPaidByTitle": {
+    "description": "The title of the list of what one person paid, opened from a highlight.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statsExpensesEmpty": "No expenses here for this range.",
   "activityTitle": "Activity",
   "activityEmpty": "There is not yet any activity in your group.",
   "activityOpenNeedsConnection": "Opening this expense needs a connection.",

@@ -8,11 +8,12 @@ import 'expense_shares.dart';
 /// `groups.stats.overview` tRPC procedure (whose exact shape hasn't been
 /// verified live the way the expense/balance endpoints were).
 ///
-/// A first pass only: group, participant and category spending.
-/// Deliberately NOT ported from spliit-app/spliit's lib/totals.ts: month-by-month trend charts, recurring-spending
-/// projections, and a date-range selector -- those need their own design
-/// pass (see issue #27) and a chart-rendering approach this app doesn't
-/// have yet. "All time" is the only range this first pass supports.
+/// Group, participant and category spending over whatever expenses it's
+/// given. The date range, burn rate, daily series, drill-down and fair
+/// share figures the Stats tab shows are built on these in
+/// group_analytics.dart. Still NOT ported from spliit-app/spliit's
+/// lib/totals.ts: month-by-month trend charts and recurring-spending
+/// projections (see issue #27).
 ///
 /// Every function here excludes settlement expenses from spending
 /// totals, matching the web app's lib/totals.ts (a settlement isn't new
@@ -43,9 +44,8 @@ class CategorySpending {
 }
 
 /// The group's total non-settlement spending, in cents.
-int totalGroupSpendingCents(List<Expense> expenses) => expenses
-    .where((e) => !e.isSettlement)
-    .fold(0, (sum, e) => sum + e.amountCents);
+int totalGroupSpendingCents(List<Expense> expenses) =>
+    expenses.where((e) => !e.isSettlement).fold(0, (sum, e) => sum + e.amountCents);
 
 /// For every participant: how much they paid, how many expenses they
 /// paid for, and their total share of the group's spending -- mirrors

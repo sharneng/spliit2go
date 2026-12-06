@@ -111,7 +111,7 @@ class SegmentedPill<T> extends StatelessWidget {
                         tapPadding.bottom + _inset + _textGap),
                     child: AnimatedDefaultTextStyle(
                       duration: _duration,
-                      style: _textStyle(textColor, value == selected),
+                      style: DefaultTextStyle.of(context).style.merge(_textStyle(textColor, value == selected)),
                       child: Text(segments[value]!,
                           textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),

@@ -41,6 +41,9 @@ dependencies:
   # Which of a note's images are inside a link (#330), parsed as
   # flutter_markdown_plus does.
   markdown: ^7.3.1
+  # Stats' charts: the daily burn rate's bars, the category donut and the
+  # fair-share comparison.
+  fl_chart: ^1.3.2
 
 dev_dependencies:
   shared_preferences_platform_interface: ^2.4.2
