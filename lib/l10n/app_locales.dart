@@ -33,6 +33,7 @@ class AppLocaleOption {
 const List<AppLocaleOption> appLocaleOptions = [
   AppLocaleOption('en', Locale('en'), 'English'),
   AppLocaleOption('fr', Locale('fr'), 'Français'),
+  AppLocaleOption('pl', Locale('pl'), 'Polski'),
   AppLocaleOption('zh', Locale('zh'), '简体中文'),
 ];
 

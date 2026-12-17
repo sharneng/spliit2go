@@ -205,5 +205,13 @@ void main() {
       expect(find.text('Expenses'), findsNothing);
       await flush(tester);
     });
+	testWidgets('Polish', (tester) async {
+      await pumpGroupScreen(tester, const Locale('pl'));
+      expect(find.text('Wydatki'), findsWidgets);
+      expect(find.text('Bilans'), findsWidgets);
+      expect(find.text('Statystyki'), findsWidgets);
+      expect(find.text('Expenses'), findsNothing);
+      await flush(tester);
+    });
   });
 }
