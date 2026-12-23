@@ -29,8 +29,8 @@ class ExpenseFormModel extends ChangeNotifier {
     Expense? draft,
     this.activeUserId,
     String decimalSeparator = '.',
-    bool fullCurrencySymbols = false,
-  }) : _decimalSeparator = decimalSeparator, _fullCurrencySymbols = fullCurrencySymbols {
+    this._fullCurrencySymbols = false,
+  }) : _decimalSeparator = decimalSeparator {
     rateField = ExchangeRateField(
       groupCode: group.currencyCode,
       paidIn: _paidIn,

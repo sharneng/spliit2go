@@ -40,10 +40,8 @@ class _ParentData extends ContainerBoxParentData<RenderBox> {}
 
 class _RenderLineOrStack extends RenderBox
     with ContainerRenderObjectMixin<RenderBox, _ParentData>, RenderBoxContainerDefaultsMixin<RenderBox, _ParentData> {
-  _RenderLineOrStack({required double gap, required double runGap, required TextDirection textDirection})
-      : _gap = gap,
-        _runGap = runGap,
-        _textDirection = textDirection;
+  _RenderLineOrStack(
+      {required this._gap, required this._runGap, required this._textDirection});
 
   double _gap;
   set gap(double value) {

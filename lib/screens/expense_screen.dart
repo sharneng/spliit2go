@@ -1,7 +1,7 @@
 import 'dart:async' show unawaited;
 
 import 'package:flutter/foundation.dart' show TargetPlatform, Uint8List, defaultTargetPlatform, visibleForTesting;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart' show Assertiveness, SemanticsService;
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:intl/intl.dart' show NumberFormat;

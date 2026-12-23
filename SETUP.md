@@ -17,7 +17,7 @@ Follow https://docs.flutter.dev/get-started/install for your OS, then confirm:
 flutter doctor
 ```
 
-The app is built with Flutter **3.47.7**, and CI is pinned to it (`flutter-version` in `.github/workflows/`). Flutter 3.50 deprecates `package:flutter/material.dart`, so `flutter analyze` fails on it until the move in [#349](https://github.com/sharneng/spliit2go/issues/349); change the pin and your local Flutter together.
+The app is built with Flutter **3.50.4**, and CI is pinned to it (`flutter-version` in `.github/workflows/`); change the pin and your local Flutter together. Material and Cupertino come from the `material_ui` and `cupertino_ui` packages, not `package:flutter/material.dart` and `cupertino.dart`, which 3.50 deprecates ([#349](https://github.com/sharneng/spliit2go/issues/349)).
 
 ## 3. Install dependencies
 
@@ -115,7 +115,7 @@ An APK to give out directly is built the same way, `flutter build apk --release 
 
 A prod release build needs `key.properties` and fails without it, so what people install is never signed with the debug key. Dev builds are always signed with the debug key, in every build mode, even when `key.properties` is there: switching between `flutter run` and `flutter run --release` then updates the installed dev app instead of reinstalling it and losing its data. Anyone can build and run one. `scripts/check_android_flavors` checks the signing and the bundle guard below (CI runs it). Bundles are prod only: `flutter build appbundle` without `--flavor prod` fails rather than make a dev bundle that could be uploaded by mistake. Release builds shrink the code with R8, which debug builds don't, so try a release build on a phone before uploading: #125's ML Kit crash only happened in release (`android/app/proguard-rules.pro`).
 
-The target API level comes from Flutter (`flutter.targetSdkVersion`, 36 with Flutter 3.47), which meets Play's rule for new apps and updates from 31 August 2026 (API 36). A newer rule would need it pinned in `android/app/build.gradle.kts`.
+The target API level comes from Flutter (`flutter.targetSdkVersion`, 36 with Flutter 3.50), which meets Play's rule for new apps and updates from 31 August 2026 (API 36). A newer rule would need it pinned in `android/app/build.gradle.kts`.
 
 ## iOS
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'app_switch.dart';
 import '../l10n/context_l10n.dart';
 import '../models/group.dart';

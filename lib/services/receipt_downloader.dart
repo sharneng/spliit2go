@@ -107,16 +107,14 @@ class ReceiptDownloadStatus {
 class ReceiptDownloader {
   ReceiptDownloader(
     this.db, {
-    ReceiptCache? cache,
+    this._cache,
     SettingsService? settings,
     Future<List<ConnectivityResult>> Function()? connectivity,
-    Stream<List<ConnectivityResult>>? connectivityChanges,
+    this._connectivityChanges,
     http.Client Function()? httpClient,
     this.networkSettle = const Duration(seconds: 3),
-  })  : _cache = cache,
-        _settings = settings ?? SettingsService(),
+  })  : _settings = settings ?? SettingsService(),
         _connectivity = connectivity ?? (() => Connectivity().checkConnectivity()),
-        _connectivityChanges = connectivityChanges,
         _newHttpClient = httpClient ?? http.Client.new;
 
   final AppDatabase db;

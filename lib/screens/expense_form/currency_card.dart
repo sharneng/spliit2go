@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../widgets/flag_glyph.dart';
 import '../../l10n/context_l10n.dart';

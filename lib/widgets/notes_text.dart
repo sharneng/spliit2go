@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:url_launcher/url_launcher.dart';
@@ -151,17 +151,21 @@ class _NotesTextState extends State<NotesText> {
       // MarkdownBody parses again when the theme changes, calling
       // imageBuilder once more for every image: wrap around to stay in step.
       var next = 0;
-      return MarkdownBody(
-        data: body,
-        selectable: true,
-        // Line breaks as written, as in a plain note.
-        softLineBreak: true,
-        styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(a: linkStyle),
-        imageBuilder: (uri, title, alt) => _image(uri, alt,
-            linked: inLinks.isNotEmpty && inLinks[next++ % inLinks.length], linkStyle: linkStyle),
-        onTapLink: (text, href, title) {
-          if (href != null) _open(href);
-        },
+      // Selectable through material_ui's SelectionArea, not MarkdownBody's
+      // own: that builds the SDK's SelectableText, whose menu needs the SDK's
+      // MaterialLocalizations, which a material_ui app doesn't provide (#349).
+      return SelectionArea(
+        child: MarkdownBody(
+          data: body,
+          // Line breaks as written, as in a plain note.
+          softLineBreak: true,
+          styleSheet: _styleSheet(theme).copyWith(a: linkStyle),
+          imageBuilder: (uri, title, alt) => _image(uri, alt,
+              linked: inLinks.isNotEmpty && inLinks[next++ % inLinks.length], linkStyle: linkStyle),
+          onTapLink: (text, href, title) {
+            if (href != null) _open(href);
+          },
+        ),
       );
     }
     _disposeRecognizers();
@@ -179,4 +183,65 @@ class _NotesTextState extends State<NotesText> {
     spans.add(TextSpan(text: notes.substring(at)));
     return SelectableText.rich(TextSpan(children: spans));
   }
+}
+
+/// [MarkdownStyleSheet.fromTheme], from a material_ui [ThemeData]: that
+/// factory takes the SDK's ThemeData (#349). Every style is set, so nothing
+/// falls back to MarkdownBody's own, which comes from the SDK's (light)
+/// default theme.
+MarkdownStyleSheet _styleSheet(ThemeData theme) {
+  final text = theme.textTheme;
+  final body = text.bodyMedium!;
+  final codeBackground = theme.cardTheme.color ?? theme.cardColor;
+  return MarkdownStyleSheet(
+    a: TextStyle(color: theme.colorScheme.primary),
+    p: body,
+    pPadding: EdgeInsets.zero,
+    code: body.copyWith(
+      backgroundColor: theme.cardTheme.color,
+      fontFamily: 'monospace',
+      fontSize: body.fontSize! * 0.85,
+    ),
+    h1: text.headlineSmall,
+    h1Padding: EdgeInsets.zero,
+    h2: text.titleLarge,
+    h2Padding: EdgeInsets.zero,
+    h3: text.titleMedium,
+    h3Padding: EdgeInsets.zero,
+    h4: text.bodyLarge,
+    h4Padding: EdgeInsets.zero,
+    h5: text.bodyLarge,
+    h5Padding: EdgeInsets.zero,
+    h6: text.bodyLarge,
+    h6Padding: EdgeInsets.zero,
+    em: const TextStyle(fontStyle: FontStyle.italic),
+    strong: const TextStyle(fontWeight: FontWeight.bold),
+    del: const TextStyle(decoration: TextDecoration.lineThrough),
+    blockquote: body,
+    img: body,
+    checkbox: body.copyWith(color: theme.primaryColor),
+    blockSpacing: 8,
+    listIndent: 24,
+    listBullet: body,
+    listBulletPadding: const EdgeInsets.only(right: 4),
+    tableHead: const TextStyle(fontWeight: FontWeight.w600),
+    tableBody: body,
+    tableHeadAlign: TextAlign.center,
+    tablePadding: const EdgeInsets.only(bottom: 4),
+    tableBorder: TableBorder.all(color: theme.dividerColor),
+    tableColumnWidth: const FlexColumnWidth(),
+    tableCellsPadding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+    tableCellsDecoration: const BoxDecoration(),
+    blockquotePadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+    blockquoteDecoration: BoxDecoration(
+      color: theme.colorScheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(3),
+      border: Border(left: BorderSide(color: theme.colorScheme.primary, width: 3)),
+    ),
+    codeblockPadding: const EdgeInsets.all(8),
+    codeblockDecoration: BoxDecoration(color: codeBackground, borderRadius: BorderRadius.circular(2)),
+    horizontalRuleDecoration: BoxDecoration(
+      border: Border(top: BorderSide(width: 5, color: theme.dividerColor)),
+    ),
+  );
 }

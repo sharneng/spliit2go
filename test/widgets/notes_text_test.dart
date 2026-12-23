@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spliit2go/l10n/app_localizations.dart';
@@ -185,5 +185,30 @@ void main() {
 
     final plain = tester.widget<Text>(find.text('plain')).style;
     expect(plain?.decoration, isNot(TextDecoration.underline));
+  });
+
+  // #349: MarkdownBody's own selection is the SDK's SelectableText, which
+  // needs the SDK's Material localizations and theme; a material_ui app has
+  // neither.
+  testWidgets('a markdown note selects with a menu and follows a dark theme', (tester) async {
+    final theme = ThemeData(brightness: Brightness.dark);
+    await tester.pumpWidget(MaterialApp(
+      theme: theme,
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const Scaffold(body: NotesText('$markdownMarker\n**Paid** by card\n\n```\ncode\n```')),
+    ));
+
+    final sheet = tester.widget<MarkdownBody>(find.byType(MarkdownBody)).styleSheet!;
+    expect(sheet.p!.color, theme.textTheme.bodyMedium!.color);
+    expect((sheet.codeblockDecoration! as BoxDecoration).color, theme.cardTheme.color ?? theme.cardColor);
+    expect(find.byType(SelectionArea), findsOneWidget);
+    expect(find.byType(SelectableText), findsNothing);
+
+    await tester.longPress(find.textContaining('by card', findRichText: true));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Copy'), findsOneWidget);
   });
 }
