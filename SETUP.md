@@ -17,6 +17,8 @@ Follow https://docs.flutter.dev/get-started/install for your OS, then confirm:
 flutter doctor
 ```
 
+The app is built with Flutter **3.47.7**, and CI is pinned to it (`flutter-version` in `.github/workflows/`). Flutter 3.50 deprecates `package:flutter/material.dart`, so `flutter analyze` fails on it until the move in [#349](https://github.com/sharneng/spliit2go/issues/349); change the pin and your local Flutter together.
+
 ## 3. Install dependencies
 
 ```
