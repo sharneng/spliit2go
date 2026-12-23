@@ -24,12 +24,25 @@ class Currency {
   /// spliit-web's `getCurrencyFromGroup`.
   final int decimalDigits;
 
+  /// The currency's short symbol (#347), where it differs from [symbol]:
+  /// CLDR's English `narrowSymbol` (what JavaScript's
+  /// `Intl.NumberFormat('en', {currencyDisplay: 'narrowSymbol'})` gives),
+  /// so ¥ for CN¥ and \$ for CA\$. Use [shortSymbol].
+  final String? narrowSymbol;
+
   const Currency({
     required this.code,
     required this.name,
     required this.symbol,
     this.decimalDigits = 2,
+    this.narrowSymbol,
   });
+
+  /// The symbol amounts show by default (#347): the short one, which a
+  /// reader in the group's own currency knows without its country
+  /// letters. [symbol], the full one, is what the group stores and what
+  /// spliit.app shows; the app shows that with Full currency symbols on.
+  String get shortSymbol => narrowSymbol ?? symbol;
 
   /// A group (or an expense's "paid in a different currency") that isn't
   /// one of the 34 known codes -- just a free-typed symbol, no exchange
@@ -63,7 +76,8 @@ class Currency {
 
 /// The 34 currencies Spliit supports, in the same order the web app
 /// declares `supportedCurrencyCodes` (not alphabetical) -- names/symbols
-/// are the `en-US` entries from currency-data.json.
+/// are the `en-US` entries from currency-data.json; the short symbols
+/// are CLDR's (#347).
 ///
 /// [Currency.decimalDigits] is 2 unless given: JPY, HUF, ISK, IDR, KRW,
 /// VND and COP have 0.
@@ -73,35 +87,35 @@ const List<Currency> supportedCurrencies = [
   Currency(code: 'JPY', name: 'Japanese Yen', symbol: '¥', decimalDigits: 0),
   Currency(code: 'BGN', name: 'Bulgarian Lev', symbol: 'BGN'),
   Currency(code: 'CZK', name: 'Czech Koruna', symbol: 'Kč'),
-  Currency(code: 'DKK', name: 'Danish Krone', symbol: 'Dkr'),
+  Currency(code: 'DKK', name: 'Danish Krone', symbol: 'Dkr', narrowSymbol: 'kr'),
   Currency(code: 'GBP', name: 'British Pound', symbol: '£'),
   Currency(code: 'HUF', name: 'Hungarian Forint', symbol: 'Ft', decimalDigits: 0),
   Currency(code: 'PLN', name: 'Polish Zloty', symbol: 'zł'),
-  Currency(code: 'RON', name: 'Romanian Leu', symbol: 'RON'),
-  Currency(code: 'SEK', name: 'Swedish Krona', symbol: 'Skr'),
+  Currency(code: 'RON', name: 'Romanian Leu', symbol: 'RON', narrowSymbol: 'lei'),
+  Currency(code: 'SEK', name: 'Swedish Krona', symbol: 'Skr', narrowSymbol: 'kr'),
   Currency(code: 'CHF', name: 'Swiss Franc', symbol: 'CHF'),
-  Currency(code: 'ISK', name: 'Icelandic Króna', symbol: 'Ikr', decimalDigits: 0),
-  Currency(code: 'NOK', name: 'Norwegian Krone', symbol: 'Nkr'),
-  Currency(code: 'TRY', name: 'Turkish Lira', symbol: 'TL'),
-  Currency(code: 'AUD', name: 'Australian Dollar', symbol: 'AU\$'),
+  Currency(code: 'ISK', name: 'Icelandic Króna', symbol: 'Ikr', narrowSymbol: 'kr', decimalDigits: 0),
+  Currency(code: 'NOK', name: 'Norwegian Krone', symbol: 'Nkr', narrowSymbol: 'kr'),
+  Currency(code: 'TRY', name: 'Turkish Lira', symbol: 'TL', narrowSymbol: '₺'),
+  Currency(code: 'AUD', name: 'Australian Dollar', symbol: 'AU\$', narrowSymbol: '\$'),
   Currency(code: 'BRL', name: 'Brazilian Real', symbol: 'R\$'),
-  Currency(code: 'CAD', name: 'Canadian Dollar', symbol: 'CA\$'),
-  Currency(code: 'CNY', name: 'Chinese Yuan', symbol: 'CN¥'),
-  Currency(code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK\$'),
+  Currency(code: 'CAD', name: 'Canadian Dollar', symbol: 'CA\$', narrowSymbol: '\$'),
+  Currency(code: 'CNY', name: 'Chinese Yuan', symbol: 'CN¥', narrowSymbol: '¥'),
+  Currency(code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK\$', narrowSymbol: '\$'),
   Currency(code: 'IDR', name: 'Indonesian Rupiah', symbol: 'Rp', decimalDigits: 0),
   Currency(code: 'ILS', name: 'Israeli New Shekel', symbol: '₪'),
-  Currency(code: 'INR', name: 'Indian Rupee', symbol: 'Rs'),
+  Currency(code: 'INR', name: 'Indian Rupee', symbol: 'Rs', narrowSymbol: '₹'),
   Currency(code: 'KRW', name: 'South Korean Won', symbol: '₩', decimalDigits: 0),
   Currency(code: 'MKD', name: 'Macedonian Denar', symbol: 'MKD'),
-  Currency(code: 'MXN', name: 'Mexican Peso', symbol: 'MX\$'),
+  Currency(code: 'MXN', name: 'Mexican Peso', symbol: 'MX\$', narrowSymbol: '\$'),
   Currency(code: 'MYR', name: 'Malaysian Ringgit', symbol: 'RM'),
-  Currency(code: 'NZD', name: 'New Zealand Dollar', symbol: 'NZ\$'),
+  Currency(code: 'NZD', name: 'New Zealand Dollar', symbol: 'NZ\$', narrowSymbol: '\$'),
   Currency(code: 'PHP', name: 'Philippine Peso', symbol: '₱'),
-  Currency(code: 'SGD', name: 'Singapore Dollar', symbol: 'S\$'),
+  Currency(code: 'SGD', name: 'Singapore Dollar', symbol: 'S\$', narrowSymbol: '\$'),
   Currency(code: 'THB', name: 'Thai Baht', symbol: '฿'),
   Currency(code: 'VND', name: 'Vietnamese Dong', symbol: '₫', decimalDigits: 0),
   Currency(code: 'ZAR', name: 'South African Rand', symbol: 'R'),
-  Currency(code: 'COP', name: 'Colombian Peso', symbol: 'CO\$', decimalDigits: 0),
+  Currency(code: 'COP', name: 'Colombian Peso', symbol: 'CO\$', narrowSymbol: '\$', decimalDigits: 0),
 ];
 
 /// Looks up a currency by its ISO code (case-sensitive, matching the

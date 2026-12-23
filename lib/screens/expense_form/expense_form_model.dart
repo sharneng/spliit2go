@@ -29,7 +29,8 @@ class ExpenseFormModel extends ChangeNotifier {
     Expense? draft,
     this.activeUserId,
     String decimalSeparator = '.',
-  }) : _decimalSeparator = decimalSeparator {
+    bool fullCurrencySymbols = false,
+  }) : _decimalSeparator = decimalSeparator, _fullCurrencySymbols = fullCurrencySymbols {
     rateField = ExchangeRateField(
       groupCode: group.currencyCode,
       paidIn: _paidIn,
@@ -417,7 +418,22 @@ class ExpenseFormModel extends ChangeNotifier {
     rateField.decimalSeparator = separator;
   }
 
+  bool _fullCurrencySymbols;
+
+  /// Whether the group's amounts show its full currency symbol (#347):
+  /// App settings' Full currency symbols, set again if that changes.
+  set fullCurrencySymbols(bool full) {
+    if (full == _fullCurrencySymbols) return;
+    _fullCurrencySymbols = full;
+    notifyListeners();
+  }
+
+  /// The symbol the group's amounts show (#347): see [Group.symbol].
+  String get groupSymbol => group.symbol(full: _fullCurrencySymbols);
+
   /// [parseFlexibleDecimal] with this locale's decimal separator.
+  /// Every supported currency's symbols are known to it, full and short,
+  /// so what it reads doesn't depend on the display setting (#347 review).
   double? parseDecimal(String input) =>
       parseFlexibleDecimal(input, decimalSeparator: _decimalSeparator, currencies: [group.currency]);
 
@@ -805,7 +821,7 @@ class ExpenseFormModel extends ChangeNotifier {
   /// currency they're in.
   int? get splitTotal => _isSettlement ? null : (_splitsPaidIn ? originalAmount : amount);
   int get splitDigits => _splitsPaidIn ? originalDigits : digits;
-  String get splitSymbol => _splitsPaidIn ? paidInSymbol : group.currency;
+  String get splitSymbol => _splitsPaidIn ? paidInSymbol : groupSymbol;
 
   /// The split as it reads, to tell if it's the saved one.
   List<Object?> _splitState() => [

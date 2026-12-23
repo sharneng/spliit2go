@@ -11,6 +11,7 @@ import '../models/category.dart';
 import '../models/expense.dart';
 import '../models/group.dart';
 import '../models/group_organization.dart';
+import '../services/app_settings.dart';
 import '../services/active_user.dart';
 import '../services/category_store.dart';
 import '../services/exchange_rates.dart';
@@ -653,7 +654,7 @@ class _GroupScreenState extends State<GroupScreen> with WidgetsBindingObserver {
     }
     return ExpenseDateList(
       expenses: _expenses,
-      currency: _group?.currency ?? '\$',
+      currency: _group == null ? '\$' : context.symbolOf(_group!),
       decimalDigits: _group?.decimalDigits ?? 2,
       categoryFor: _categoryFor,
       participants: _group?.participants ?? const [],

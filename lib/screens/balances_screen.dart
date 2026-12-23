@@ -8,6 +8,7 @@ import '../l10n/context_l10n.dart';
 import '../models/balance.dart';
 import '../models/expense.dart';
 import '../models/group.dart';
+import '../services/app_settings.dart';
 import '../services/balance_calculator.dart';
 import '../sync/outbox.dart';
 import '../utils/money.dart';
@@ -204,7 +205,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                 const SizedBox(height: 4),
                 // Unsigned: the line above already says which way.
                 Money(
-                  formatMoney(net.abs(), widget.group.currency,
+                  formatMoney(net.abs(), context.symbolOf(widget.group),
                       decimalDigits: widget.group.decimalDigits,
                       locale: context.appLocale),
                   size: MoneySize.hero,
@@ -266,7 +267,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                 _youSection(context, balances),
                 if (balances.isNotEmpty)
                   LayoutBuilder(builder: (context, constraints) {
-                    String amount(int cents) => formatMoney(cents, widget.group.currency,
+                    String amount(int cents) => formatMoney(cents, context.symbolOf(widget.group),
                         decimalDigits: widget.group.decimalDigits, locale: context.appLocale);
                     // Every balance under its name, at the end, or none, as
                     // Paid for's (#296): a trailing squeezed the name.
@@ -316,7 +317,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                               : TextButton(
                                   onPressed: () => _openSettleUp(s),
                                   child: Text(context.l10n.balancesMarkAsPaid(formatMoney(
-                                      s.amountCents, widget.group.currency,
+                                      s.amountCents, context.symbolOf(widget.group),
                                       decimalDigits: widget.group.decimalDigits,
                                       locale: context.appLocale))),
                                 ),

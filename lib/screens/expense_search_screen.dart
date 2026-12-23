@@ -8,6 +8,7 @@ import '../l10n/context_l10n.dart';
 import '../models/category.dart';
 import '../models/expense.dart';
 import '../models/group.dart';
+import '../services/app_settings.dart';
 import '../services/expense_search.dart';
 import '../sync/outbox.dart';
 import '../widgets/expense_list.dart';
@@ -126,7 +127,7 @@ class _ExpenseSearchScreenState extends State<ExpenseSearchScreen> {
     }
     return ExpenseDateList(
       expenses: matches,
-      currency: widget.group.currency,
+      currency: context.symbolOf(widget.group),
       decimalDigits: widget.group.decimalDigits,
       categoryFor: _categoryFor,
       participants: widget.group.participants,

@@ -14,9 +14,9 @@ class Group {
 
   /// The currency *symbol* used to display amounts (e.g. '\$', '€') --
   /// always set, defaulting to '\$' server-side even for a group with no
-  /// [currencyCode]. This is what expense amounts are actually rendered
-  /// with; [currencyCode] is only relevant for the currency-picker UI
-  /// and exchange-rate lookups.
+  /// [currencyCode]. Amounts show it with Full currency symbols on, and
+  /// for a custom symbol; otherwise the currency's short one ([symbol],
+  /// #347).
   final String currency;
 
   /// The ISO-4217 code backing [currency] (e.g. 'USD'), or null/empty
@@ -29,6 +29,15 @@ class Group {
   /// group is stored in units of 10^-[decimalDigits] -- 0 for yen, 2 for
   /// dollars and for a custom symbol.
   int get decimalDigits => currencyByCode(currencyCode).decimalDigits;
+
+  /// The symbol amounts in this group show (#347): its currency's short
+  /// one (¥ for CN¥), or with [full] the [currency] it stores, as
+  /// spliit.app shows it. A custom symbol has no short form, so it's
+  /// shown as stored either way. Display only: nothing stored changes.
+  String symbol({required bool full}) {
+    final known = currencyByCode(currencyCode);
+    return full || known.code.isEmpty ? currency : known.shortSymbol;
+  }
 
   final List<Participant> participants;
 

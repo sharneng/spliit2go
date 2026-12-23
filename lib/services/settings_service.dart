@@ -165,6 +165,19 @@ class SettingsService {
   /// The same for both orders of the pair.
   static String _rateBaseKey(String a, String b) => 'rate_base.${([a, b]..sort()).join('/')}';
 
+  /// Whether amounts show full currency symbols, CN¥ and CA\$, as
+  /// spliit.app does, rather than the short ones, ¥ and \$ (#347). Off by
+  /// default.
+  Future<bool> fullCurrencySymbols() async =>
+      (await SharedPreferences.getInstance()).getBool('full_currency_symbols') ?? false;
+
+  Future<void> setFullCurrencySymbols(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!await prefs.setBool('full_currency_symbols', value)) {
+      throw StateError('Could not save the currency symbols setting');
+    }
+  }
+
   Future<ThemeMode> themeMode() async {
     final value =
         (await SharedPreferences.getInstance()).getString(_keyThemeMode);

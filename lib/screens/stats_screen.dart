@@ -9,6 +9,7 @@ import '../l10n/category_names.dart';
 import '../l10n/context_l10n.dart';
 import '../models/category.dart';
 import '../models/group.dart';
+import '../services/app_settings.dart';
 import '../services/category_store.dart';
 import '../services/stats_calculator.dart';
 import '../sync/outbox.dart';
@@ -106,7 +107,7 @@ class _StatsScreenState extends State<StatsScreen> {
   // to avoid a churny diff; it's still the same shared formatting logic
   // everywhere.
   String _money(int cents) =>
-      formatMoney(cents, widget.group.currency,
+      formatMoney(cents, context.symbolOf(widget.group),
           decimalDigits: widget.group.decimalDigits, locale: context.appLocale);
 
   // Translated at presentation time (issue #51); an id whose Category
