@@ -403,10 +403,24 @@ void main() {
       expect(full.groupSymbol, 'CN¥');
     });
 
-    test('an amount pasted with either symbol is read', () {
-      final m = model(yuan);
-      expect(m.parseDecimal('¥12.50'), 12.5);
-      expect(m.parseDecimal('CN¥12.50'), 12.5);
+    test('an amount pasted with either symbol is read, whatever the setting', () {
+      // kr and lei are letters, not currency signs: only the known
+      // symbols let them through (#347 review).
+      const kronor = Group(id: 'g', name: 'Malmö', currency: 'Skr', currencyCode: 'SEK', participants: people);
+      const lei = Group(id: 'g', name: 'Cluj', currency: 'RON', currencyCode: 'RON', participants: people);
+      for (final (group, pasted) in [
+        (yuan, ['¥12.50', 'CN¥12.50']),
+        (kronor, ['kr 12.50', '12.50 kr', 'Skr 12.50']),
+        (lei, ['lei 12.50', '12.50 lei', 'RON 12.50']),
+      ]) {
+        final m = model(group);
+        for (final full in [false, true]) {
+          m.fullCurrencySymbols = full;
+          for (final text in pasted) {
+            expect(m.parseDecimal(text), 12.5, reason: '$text, full: $full');
+          }
+        }
+      }
     });
 
     test('a paid-in currency keeps its full symbol', () {

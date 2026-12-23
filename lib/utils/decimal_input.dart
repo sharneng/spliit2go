@@ -69,14 +69,14 @@ double? parseFlexibleDecimal(String input,
 final _grouping = RegExp("[\\s  '’]");
 
 /// A currency before or after the number, from Spliit's currency data:
-/// a code, a symbol (longest first, so "HK$" isn't read as "HK" and
-/// "$"), or any other currency sign, with a country's letters too
+/// a code, a full or short symbol ("Skr" or "kr", #347; longest first,
+/// so "HK$" isn't read as "HK" and "$"), or any other currency sign, with a country's letters too
 /// ("US$"); a code and a symbol together as well ("JPY ¥").
 final _currencyAround = _currencyAroundWith(const {});
 
 RegExp _currencyAroundWith(Set<String> extra) {
   final tokens = {
-    for (final c in supportedCurrencies) ...[c.code, c.symbol],
+    for (final c in supportedCurrencies) ...[c.code, c.symbol, c.shortSymbol],
     ...extra.map((c) => c.trim()),
   }.where((t) => t.isNotEmpty).toList()
     ..sort((a, b) => b.length.compareTo(a.length));

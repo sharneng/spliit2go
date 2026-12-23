@@ -432,8 +432,10 @@ class ExpenseFormModel extends ChangeNotifier {
   String get groupSymbol => group.symbol(full: _fullCurrencySymbols);
 
   /// [parseFlexibleDecimal] with this locale's decimal separator.
-  double? parseDecimal(String input) => parseFlexibleDecimal(input,
-      decimalSeparator: _decimalSeparator, currencies: [group.currency, groupSymbol]);
+  /// Every supported currency's symbols are known to it, full and short,
+  /// so what it reads doesn't depend on the display setting (#347 review).
+  double? parseDecimal(String input) =>
+      parseFlexibleDecimal(input, decimalSeparator: _decimalSeparator, currencies: [group.currency]);
 
   /// Whether [text] is an amount of at least one smallest unit once
   /// rounded to [decimalDigits] (#254 review): 0.1 yen rounds to 0, which
