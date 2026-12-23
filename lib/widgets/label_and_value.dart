@@ -70,14 +70,10 @@ class _ParentData extends ContainerBoxParentData<RenderBox> {}
 class _RenderLabelAndValue extends RenderBox
     with ContainerRenderObjectMixin<RenderBox, _ParentData>, RenderBoxContainerDefaultsMixin<RenderBox, _ParentData> {
   _RenderLabelAndValue(
-      {required double gap,
-      required double runGap,
-      required bool? under,
-      required TextDirection textDirection})
-      : _gap = gap,
-        _runGap = runGap,
-        _under = under,
-        _textDirection = textDirection;
+      {required this._gap,
+      required this._runGap,
+      required this._under,
+      required this._textDirection});
 
   bool? _under;
   set under(bool? value) {

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -34,6 +34,12 @@ import 'package:spliit2go/widgets/category_icon.dart';
 /// (#226), by its tooltip: still there while it shows a spinner.
 Finder actionButton(String tooltip) =>
     find.ancestor(of: find.byTooltip(tooltip), matching: find.byType(IconButton));
+
+/// A tab's tooltip. NavigationBar's leaves semantics to the tab, and
+/// find.byTooltip then matches only the SDK's Tooltip, not material_ui's
+/// (#349).
+Finder tabTooltip(String message) =>
+    find.byWidgetPredicate((widget) => widget is Tooltip && widget.message == message);
 
 void main() {
   // GroupScreen's _resolveActiveUser awaits
@@ -952,7 +958,7 @@ void main() {
       await pumpGroupScreen(tester, db);
 
       expect(labelBehavior(tester), NavigationDestinationLabelBehavior.alwaysHide);
-      expect(find.byTooltip('Stats'), findsOneWidget);
+      expect(tabTooltip('Stats'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.bar_chart_outlined));
       await tester.pumpAndSettle();
@@ -1061,7 +1067,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(labelBehavior(tester), NavigationDestinationLabelBehavior.alwaysHide);
-      expect(find.byTooltip('Statistiques'), findsOneWidget);
+      expect(tabTooltip('Statistiques'), findsOneWidget);
       expect(tester.getRect(find.byIcon(Icons.search)).right, lessThanOrEqualTo(360));
       // See the first test above for why. (issue #47)
       await tester.pumpWidget(const SizedBox.shrink());

@@ -23,9 +23,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          # Pinned to the Flutter we build with (3.50 deprecates
-          # package:flutter/material.dart; moving is #349).
-          flutter-version: 3.47.7
+          # Pinned to the Flutter we build with; change it with your
+          # local Flutter (SETUP.md).
+          flutter-version: 3.50.4
           pub-cache-path: D:\pub-cache
 
       - name: Install dependencies

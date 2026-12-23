@@ -16,12 +16,11 @@ import '../../models/currency_ranking.dart';
 class ExchangeRateField {
   ExchangeRateField({
     required this.groupCode,
-    required String? paidIn,
+    required this._paidIn,
     required this.parse,
     required String decimalSeparator,
     required this.onChanged,
-  })  : _paidIn = paidIn,
-        _separator = decimalSeparator {
+  }) : _separator = decimalSeparator {
     _paidInFirst = _rankedPaidInFirst;
   }
 

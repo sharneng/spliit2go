@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import '../../widgets/app_switch.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/context_l10n.dart';
 import '../../l10n/currency_names.dart';
