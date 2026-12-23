@@ -222,7 +222,7 @@ class SplitCard extends StatelessWidget {
     final amounts = [
       if (preview != null && _m.splitMode != SplitMode.byAmount)
         for (final amount in preview.values)
-          formatMoney(amount, _m.group.currency, decimalDigits: _m.digits, locale: context.appLocale),
+          formatMoney(amount, _m.groupSymbol, decimalDigits: _m.digits, locale: context.appLocale),
     ];
     // What each field shows: its prefix or suffix, and what's typed or "0".
     final typed = [
@@ -322,7 +322,7 @@ class SplitCard extends StatelessWidget {
             l10n.expenseInCurrency(
                 localizedCurrencyName(context, currencyByCode(_m.group.currencyCode), inSentence: true)),
             _m.amount,
-            _m.group.currency,
+            _m.groupSymbol,
             _m.digits),
     ];
   }
@@ -331,7 +331,7 @@ class SplitCard extends StatelessWidget {
 
 
   Widget _amount(BuildContext context, int amount) => Money(
-      formatMoney(amount, _m.group.currency, decimalDigits: _m.digits, locale: context.appLocale),
+      formatMoney(amount, _m.groupSymbol, decimalDigits: _m.digits, locale: context.appLocale),
       size: MoneySize.support);
 
   /// What a refused save says is wrong here (#263): the split, or a

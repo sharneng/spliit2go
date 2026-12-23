@@ -10,6 +10,7 @@ import 'package:uuid/uuid.dart';
 import '../widgets/app_switch.dart';
 import '../api/spliit_client.dart';
 import '../db/app_database.dart';
+import '../services/app_settings.dart';
 import '../services/exchange_rates.dart';
 import 'expense_form/expense_form_model.dart';
 import 'expense_form/form_text.dart';
@@ -257,6 +258,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
       draft: widget.initialDraft,
       activeUserId: widget.activeUserId,
       decimalSeparator: decimalSeparator,
+      fullCurrencySymbols: context.fullCurrencySymbols,
     );
     // Every change to the form shows: the amounts, previews and footer
     // are worked out from it.
@@ -444,6 +446,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
     final separator = NumberFormat.decimalPattern(Localizations.localeOf(context).toString()).symbols.DECIMAL_SEP;
     if (_started) {
       _m.decimalSeparator = separator;
+      _m.fullCurrencySymbols = context.fullCurrencySymbols;
     } else {
       _started = true;
       _start(separator);

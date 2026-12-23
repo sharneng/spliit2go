@@ -95,13 +95,13 @@ class CurrencyCard extends StatelessWidget {
           if (converting)
             _amountRow(context, _m.originalAmountController, _m.paidInSymbol, _m.originalDigits)
           else
-            _amountRow(context, _m.amountController, _m.group.currency, _m.digits),
+            _amountRow(context, _m.amountController, _m.groupSymbol, _m.digits),
         if (converting) ...[
           _rateRow(context),
           if (!_m.isSettlement)
             workedOutRow(context, l10n.expenseInCurrency(
                 localizedCurrencyName(context, currencyByCode(_m.group.currencyCode), inSentence: true)),
-                _m.amount, _m.group.currency, _m.digits, key: calculatedKey),
+                _m.amount, _m.groupSymbol, _m.digits, key: calculatedKey),
         ],
       ],
     );

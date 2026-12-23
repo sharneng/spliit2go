@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spliit2go/widgets/group_monogram.dart';
 import 'package:spliit2go/widgets/grouped_section.dart';
 import 'package:spliit2go/api/spliit_client.dart';
@@ -14,6 +15,8 @@ import 'package:spliit2go/main.dart' show spliit2goAppBuilder;
 import 'package:spliit2go/models/expense.dart';
 import 'package:spliit2go/models/group.dart';
 import 'package:spliit2go/screens/balances_screen.dart';
+import 'package:spliit2go/services/app_settings.dart';
+import 'package:spliit2go/services/settings_service.dart';
 import 'package:spliit2go/sync/outbox.dart';
 import 'package:spliit2go/theme.dart';
 import 'package:spliit2go/widgets/money.dart';
@@ -223,6 +226,46 @@ void main() {
     // Bea should still show up as owing Alex, just a smaller amount.
     expect(find.textContaining('owes Alex'), findsWidgets);
     // See the first test above for why. (issue #47)
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
+  });
+
+  // #347: a yuan group's amounts in ¥, or CN¥ once Full currency
+  // symbols is on, switched live.
+  testWidgets('amounts show the short symbol, and the full one when the setting is on', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final db = await dbWithEvenExpense();
+    addTearDown(db.close);
+    final settings = await AppSettings.load(SettingsService());
+    addTearDown(settings.dispose);
+    final client = SpliitClient(
+      baseUrl: 'https://example.test',
+      httpClient: MockClient((req) async => throw http.ClientException('offline')),
+    );
+    const yuan = Group(
+        id: 'g1', name: 'Hanoi', currency: 'CN¥', currencyCode: 'CNY', participants: [
+      Participant(id: 'alex', name: 'Alex'),
+      Participant(id: 'bea', name: 'Bea'),
+      Participant(id: 'cid', name: 'Cid'),
+    ]);
+    await tester.pumpWidget(AppSettingsScope(
+      notifier: settings,
+      child: MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: BalancesScreen(client: client, db: db, outbox: Outbox(db, client, groupId: 'g1'), group: yuan),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('¥60.00'), findsOneWidget);
+    expect(find.textContaining('CN¥'), findsNothing);
+
+    await tester.runAsync(() => settings.setFullCurrencySymbols(true));
+    await tester.pumpAndSettle();
+    expect(find.text('CN¥60.00'), findsOneWidget);
+    expect(find.text('¥60.00'), findsNothing);
+
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 1));
   });

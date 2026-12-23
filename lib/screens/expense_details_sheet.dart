@@ -14,6 +14,7 @@ import '../models/category.dart';
 import '../models/currency.dart';
 import '../models/expense.dart';
 import '../models/group.dart';
+import '../services/app_settings.dart';
 import '../services/active_user.dart';
 import '../services/expense_shares.dart';
 import '../sync/outbox.dart';
@@ -671,7 +672,7 @@ class _ExpenseDetailsSheetState extends State<_ExpenseDetailsSheet> {
     final l10n = context.l10n;
     final locale = context.appLocale;
     final theme = Theme.of(context);
-    final currency = widget.group.currency;
+    final currency = context.symbolOf(widget.group);
     final digits = widget.group.decimalDigits;
     final shares = expenseShareCents(e);
     final known = widget.categories.where((c) => c.id == e.category).firstOrNull;
@@ -1053,7 +1054,7 @@ class _ExpenseDetailsSheetState extends State<_ExpenseDetailsSheet> {
       for (var i = 0; i < values.length; i++) marks[i]: (values[i], null),
       if (part != null && part.cents > 0)
         money: (
-          formatMoney(part.cents, widget.group.currency,
+          formatMoney(part.cents, context.symbolOf(widget.group),
               decimalDigits: widget.group.decimalDigits, locale: context.appLocale),
           e.isSettlement
               // In the emerald of its banknote, italic as its amount.

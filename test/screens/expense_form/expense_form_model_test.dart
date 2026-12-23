@@ -386,6 +386,38 @@ void main() {
     });
   });
 
+  group('the group\'s symbol (#347)', () {
+    const yuan = Group(id: 'g', name: 'Hanoi', currency: 'CN¥', currencyCode: 'CNY', participants: people);
+
+    test('is the short one, or the stored one with full symbols, and follows the setting', () {
+      final m = model(yuan);
+      expect((m.groupSymbol, m.splitSymbol), ('¥', '¥'));
+      var notified = 0;
+      m.addListener(() => notified++);
+      m.fullCurrencySymbols = true;
+      expect((m.groupSymbol, m.splitSymbol, notified), ('CN¥', 'CN¥', 1));
+      m.fullCurrencySymbols = true;
+      expect(notified, 1);
+      final full = ExpenseFormModel(group: yuan, fullCurrencySymbols: true);
+      addTearDown(full.dispose);
+      expect(full.groupSymbol, 'CN¥');
+    });
+
+    test('an amount pasted with either symbol is read', () {
+      final m = model(yuan);
+      expect(m.parseDecimal('¥12.50'), 12.5);
+      expect(m.parseDecimal('CN¥12.50'), 12.5);
+    });
+
+    test('a paid-in currency keeps its full symbol', () {
+      final m = model(yuan, existing: expense(
+          mode: SplitMode.byAmount, originalAmount: 2000, originalCurrency: 'CAD', rate: 5.2,
+          paidFor: const [ExpenseShare(participantId: 'alex', shares: 5200), ExpenseShare(participantId: 'bea', shares: 5200)],
+          amount: 10400));
+      expect(m.splitSymbol, 'CA\$');
+    });
+  });
+
   group('a converted expense split by amount, in the paid-in currency (#261)', () {
     final saved = Expense(
       id: 'e1',

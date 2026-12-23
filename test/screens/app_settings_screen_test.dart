@@ -14,6 +14,7 @@ import 'package:spliit2go/services/app_settings.dart';
 import 'package:spliit2go/services/exchange_rates.dart';
 import 'package:spliit2go/services/receipt_cache.dart';
 import 'package:spliit2go/services/settings_service.dart';
+import 'package:spliit2go/widgets/grouped_section.dart';
 
 import '../support/error_log.dart';
 
@@ -21,6 +22,11 @@ class FailingSettingsService extends SettingsService {
   @override
   Future<void> setThemeMode(ThemeMode mode) async =>
       throw StateError('disk unavailable');
+}
+
+class _FailingCurrencySave extends SettingsService {
+  @override
+  Future<void> setFullCurrencySymbols(bool value) async => throw StateError('disk unavailable');
 }
 
 void main() {
@@ -189,6 +195,48 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  // #347: short currency symbols unless this is on.
+  testWidgets('full currency symbols is off by default, and the switch saves it', (tester) async {
+    final settings = await AppSettings.load(SettingsService());
+    addTearDown(settings.dispose);
+    await tester.pumpWidget(Spliit2GoApp(settings: settings, home: const AppSettingsScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Currency'), findsOneWidget);
+    expect(find.text('CN¥ and CA\$, as on spliit.app, instead of ¥ and \$'), findsOneWidget);
+    Switch toggle() => tester.widget<Switch>(find.descendant(
+        of: find.ancestor(of: find.text('Full currency symbols'), matching: find.byType(GroupedRow)),
+        matching: find.byType(Switch)));
+    expect(toggle().value, isFalse);
+    expect(settings.fullCurrencySymbols, isFalse);
+
+    await tester.tap(find.byType(Switch));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pumpAndSettle();
+    expect(toggle().value, isTrue);
+    expect(await SettingsService().fullCurrencySymbols(), isTrue);
+
+    // The whole row toggles it too.
+    await tester.tap(find.text('Full currency symbols'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pumpAndSettle();
+    expect(toggle().value, isFalse);
+    expect(await SettingsService().fullCurrencySymbols(), isFalse);
+  });
+
+  testWidgets('full currency symbols reverts and says so when it can\'t be saved', (tester) async {
+    expectUnexpectedError<StateError>('Saving an app setting');
+    final settings = await AppSettings.load(_FailingCurrencySave());
+    addTearDown(settings.dispose);
+    await tester.pumpWidget(Spliit2GoApp(settings: settings, home: const AppSettingsScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(settings.fullCurrencySymbols, isFalse);
+    expect(find.text('Could not save your setting. Please try again.'), findsOneWidget);
+  });
+
   // #301: how often the open group refreshes on its own.
   testWidgets('auto refresh defaults to every 10 minutes, and can be turned off', (tester) async {
     final settings = await AppSettings.load(SettingsService());
@@ -196,6 +244,8 @@ void main() {
     await tester.pumpWidget(Spliit2GoApp(settings: settings, home: const AppSettingsScreen()));
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Refresh the open group'), 200,
+        scrollable: find.byType(Scrollable).first);
 
     expect(find.text('Sync'), findsOneWidget);
     expect(find.textContaining('Every 10 minutes ·'), findsOneWidget);

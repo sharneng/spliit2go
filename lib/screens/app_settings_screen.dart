@@ -14,6 +14,7 @@ import '../utils/date_format.dart';
 import '../widgets/error_message.dart';
 import 'about_screen.dart';
 import '../widgets/grouped_section.dart';
+import '../widgets/app_switch.dart';
 import '../widgets/bottom_inset.dart';
 import '../widgets/confirm_dialog.dart';
 
@@ -70,6 +71,19 @@ class AppSettingsScreen extends StatelessWidget {
                 onSelected: () => settings.setLocale(option.locale),
               ),
           ]),
+          // #347: short symbols (¥, \$) unless this is on.
+          GroupedSection(caption: l10n.appSettingsCurrency, children: [
+            GroupedRow(
+              title: Text(l10n.appSettingsFullCurrencySymbols),
+              subtitle: Text(l10n.appSettingsFullCurrencySymbolsHint),
+              enabled: !settings.saving,
+              trailing: AppSwitch(
+                value: settings.fullCurrencySymbols,
+                onChanged: settings.saving ? null : (on) => _save(context, () => settings.setFullCurrencySymbols(on)),
+              ),
+              onTap: () => _save(context, () => settings.setFullCurrencySymbols(!settings.fullCurrencySymbols)),
+            ),
+          ]),
           GroupedSection(caption: l10n.appSettingsSync, children: const [_AutoRefreshTile()]),
           if (receipts case final receipts?)
             GroupedSection(caption: l10n.appSettingsStorage, children: [
@@ -104,19 +118,23 @@ class AppSettingsScreen extends StatelessWidget {
         selected: selected,
         trailing: selected ? const Icon(Icons.check) : null,
         enabled: !settings.saving,
-        onTap: () async {
-          try {
-            await onSelected();
-          } catch (e, st) {
-            // Saving a setting to the device's storage has no expected
-            // failure: logged, with details (#119 review).
-            final error = ErrorReporter.instance.report(e, st, operation: 'Saving an app setting');
-            if (!context.mounted) return;
-            showErrorSnackBar(context, context.l10n.appSettingsSaveError,
-                diagnostics: error.diagnostics);
-          }
-        },
+        onTap: () => _save(context, onSelected),
       );
+
+  /// Runs [save] and, if persisting the choice fails (the setting reverts
+  /// itself before rethrowing), tells the user.
+  static Future<void> _save(BuildContext context, Future<void> Function() save) async {
+    try {
+      await save();
+    } catch (e, st) {
+      // Saving a setting to the device's storage has no expected
+      // failure: logged, with details (#119 review).
+      final error = ErrorReporter.instance.report(e, st, operation: 'Saving an app setting');
+      if (!context.mounted) return;
+      showErrorSnackBar(context, context.l10n.appSettingsSaveError,
+          diagnostics: error.diagnostics);
+    }
+  }
 }
 
 /// The exchange rates saved for offline use, with Update (#252): the
