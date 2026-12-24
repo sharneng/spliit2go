@@ -78,6 +78,52 @@ const Map<String, Map<int, String>> _categoryNames = {
     42: 'Eau',  // Utilities/Water
     43: 'Don',  // Life/Donation
   },
+  'pl': {
+    0: 'Ogólne', // Uncategorized/General
+    1: 'Płatność', // Uncategorized/Payment
+    2: 'Rozrywka', // Entertainment/Entertainment
+    3: 'Gry', // Entertainment/Games
+    4: 'Filmy', // Entertainment/Movies
+    5: 'Muzyka', // Entertainment/Music
+    6: 'Sport', // Entertainment/Sports
+    7: 'Jedzenie i napoje', // Food and Drink/Food and Drink
+    8: 'Restauracje', // Food and Drink/Dining Out
+    9: 'Zakupy spożywcze', // Food and Drink/Groceries
+    10: 'Alkohol', // Food and Drink/Liquor
+    11: 'Dom', // Home/Home
+    12: 'Elektronika', // Home/Electronics
+    13: 'Meble', // Home/Furniture
+    14: 'Artykuły domowe', // Home/Household Supplies
+    15: 'Naprawy i konserwacja', // Home/Maintenance
+    16: 'Kredyt hipoteczny', // Home/Mortgage
+    17: 'Zwierzęta', // Home/Pets
+    18: 'Czynsz', // Home/Rent
+    19: 'Usługi', // Home/Services
+    20: 'Opieka nad dziećmi', // Life/Childcare
+    21: 'Ubrania', // Life/Clothing
+    22: 'Edukacja', // Life/Education
+    23: 'Prezenty', // Life/Gifts
+    24: 'Ubezpieczenie', // Life/Insurance
+    25: 'Wydatki medyczne', // Life/Medical Expenses
+    26: 'Podatki', // Life/Taxes
+    27: 'Transport', // Transportation/Transportation
+    28: 'Rower', // Transportation/Bicycle
+    29: 'Autobus/Pociąg', // Transportation/Bus/Train
+    30: 'Samochód', // Transportation/Car
+    31: 'Paliwo', // Transportation/Gas/Fuel
+    32: 'Hotel', // Transportation/Hotel
+    33: 'Parking', // Transportation/Parking
+    34: 'Samolot', // Transportation/Plane
+    35: 'Taksówka', // Transportation/Taxi
+    36: 'Media i rachunki', // Utilities/Utilities
+    37: 'Sprzątanie', // Utilities/Cleaning
+    38: 'Prąd', // Utilities/Electricity
+    39: 'Ogrzewanie/Gaz', // Utilities/Heat/Gas
+    40: 'Śmieci', // Utilities/Trash
+    41: 'TV/Telefon/Internet', // Utilities/TV/Phone/Internet
+    42: 'Woda', // Utilities/Water
+    43: 'Darowizna', // Life/Donation
+  },
   'zh': {
     0: '通用',  // Uncategorized/General
     1: '支付',  // Uncategorized/Payment
@@ -136,6 +182,16 @@ const Map<String, Map<String, String>> _groupingNames = {
     'Transportation': 'Transport',
     'Utilities': 'Services publics',
     'Other': 'Autres',
+  },
+  'pl': {
+    'Uncategorized': 'Bez kategorii',
+    'Entertainment': 'Rozrywka',
+    'Food and Drink': 'Jedzenie i napoje',
+    'Home': 'Dom',
+    'Life': 'Życie',
+    'Transportation': 'Transport',
+    'Utilities': 'Media i rachunki',
+    'Other': 'Inne',
   },
   'zh': {
     'Uncategorized': '未分类',

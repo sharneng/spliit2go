@@ -8,6 +8,7 @@ import '../fixtures/category_seed_ids.dart';
 
 void main() {
   const fr = Locale('fr');
+  const pl = Locale('pl');
   const zh = Locale('zh');
   const en = Locale('en');
 
@@ -21,6 +22,7 @@ void main() {
       expect(categoryNameForLocale(zh, groceries), '杂货');
       expect(categoryNameForLocale(fr, donation), 'Don');
       expect(categoryNameForLocale(zh, donation), '捐赠');
+	  expect(categoryNameForLocale(pl, donation), 'Darowizna');
     });
 
     test('corrects the two spliit-web zh-CN mistranslations', () {
@@ -119,6 +121,7 @@ void main() {
       expect(await labelFor(tester, en, 0, null), 'General');
       expect(await labelFor(tester, fr, 0, null), 'Général');
       expect(await labelFor(tester, zh, 0, null), '通用');
+	  expect(await labelFor(tester, pl, 0, null), 'Ogólne');
     });
 
     testWidgets('an unfetched other id is a localized "Category N"',
@@ -126,6 +129,7 @@ void main() {
       expect(await labelFor(tester, en, 9, null), 'Category 9');
       expect(await labelFor(tester, fr, 9, null), 'Catégorie 9');
       expect(await labelFor(tester, zh, 9, null), '类别 9');
+	  expect(await labelFor(tester, pl, 9, null), 'Kategoria 9');
     });
   });
 }

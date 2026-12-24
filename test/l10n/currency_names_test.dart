@@ -9,14 +9,16 @@ import 'package:spliit2go/widgets/currency_picker.dart';
 void main() {
   const zh = Locale('zh');
   const fr = Locale('fr');
+  const pl = Locale('pl');
   final cny = currencyByCode('CNY');
   final usd = currencyByCode('USD');
 
-  test('every supported currency has a French and a Chinese name', () {
+  test('every supported currency has a French, Polish and Chinese name', () {
     for (final c in supportedCurrencies) {
       expect(currencyNameForLocale(zh, c), isNot(c.name), reason: c.code);
       // In a sentence, as "Euro" capitalised is the English name.
       expect(currencyNameForLocale(fr, c, inSentence: true), isNot(c.name), reason: c.code);
+      expect(currencyNameForLocale(pl, c, inSentence: true), isNot(c.name), reason: c.code);
     }
   });
 
@@ -28,6 +30,11 @@ void main() {
   test('French: capitalised on its own, lower case inside a sentence', () {
     expect(currencyNameForLocale(fr, usd), 'Dollar des États-Unis');
     expect(currencyNameForLocale(fr, usd, inSentence: true), 'dollar des États-Unis');
+  });
+
+  test('Polish: capitalised on its own, lower case inside a sentence', () {
+    expect(currencyNameForLocale(pl, usd), 'Dolar amerykański');
+    expect(currencyNameForLocale(pl, usd, inSentence: true), 'dolar amerykański');
   });
 
   test('a language without names falls back to English', () {
@@ -66,7 +73,11 @@ void main() {
   });
 
   // One test per language, so each opens its own picker (#287 review).
-  for (final (locale, query, name) in [(zh, '自定', '自定义'), (fr, 'personnalis', 'Personnalisée')]) {
+  for (final (locale, query, name) in [
+    (zh, '自定', '自定义'),
+    (fr, 'personnalis', 'Personnalisée'),
+    (pl, 'własn', 'Własna'),
+  ]) {
     testWidgets('$locale: Custom is found by its translated name, and by "custom" (#287 review)', (tester) async {
       await openPicker(tester, locale);
       for (final q in [query, 'custom']) {
